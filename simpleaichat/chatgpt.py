@@ -128,6 +128,8 @@ class ChatGPTSession(ChatSession):
             self.total_prompt_length += r["usage"]["prompt_tokens"]
             self.total_completion_length += r["usage"]["completion_tokens"]
             self.total_length += r["usage"]["total_tokens"]
+        except IndexError as exc:
+            raise KeyError("No AI generation: empty choices") from exc
         except KeyError:
             raise KeyError(f"No AI generation: {r}")
 
@@ -285,6 +287,8 @@ class ChatGPTSession(ChatSession):
             self.total_prompt_length += r["usage"]["prompt_tokens"]
             self.total_completion_length += r["usage"]["completion_tokens"]
             self.total_length += r["usage"]["total_tokens"]
+        except IndexError as exc:
+            raise KeyError("No AI generation: empty choices") from exc
         except KeyError:
             raise KeyError(f"No AI generation: {r}")
 
